@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="本机 A 股收盘复盘与题材跟踪工作台" />
+    <title>盘后笔记 · 本机复盘工作台</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/theme.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div id="review-demo">
+      <div class="shell">
+        <aside>
+          <div class="brand">盘后笔记<small>MARKET REVIEW</small></div>
+          <nav aria-label="复盘导航"></nav>
+          <div class="local">
+            <b>本机复盘工作台</b><span id="version"></span><br />雾蓝白 · 免费数据优先
+          </div>
+        </aside>
+        <main>
+          <div class="top">
+            <div>
+              <h1 id="title">市场总览</h1>
+              <p class="subtitle" id="subtitle">从市场情绪，到题材与个股。</p>
+            </div>
+            <span class="badge" id="source-badge">本机数据库</span>
+          </div>
+          <div class="toolbar">
+            <select class="control" id="year" aria-label="年度"></select
+            ><select class="control" id="date" aria-label="复盘日期"></select
+            ><button class="button" data-action="history">历史区间</button
+            ><span class="spacer"></span
+            ><button class="button" data-action="export">下载数据</button
+            ><button class="button primary" data-action="update">一键更新</button>
+          </div>
+          <div class="notice" id="coverage">正在读取本机数据库…</div>
+          <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+          <div id="jobbar" aria-live="polite"></div>
+          <section id="detail" class="detail" hidden aria-label="详情"></section>
+          <div id="content"></div>
+          <div class="foot">
+            <span>数据保存在本机 · 红涨绿跌 · 空值不代表零</span><span id="formula-version"></span>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

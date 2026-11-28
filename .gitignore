@@ -1,0 +1,9 @@
+data/
+node_modules/
+.runtime.json
+*.log
+.env
+.env.*
+!.env.example
+coverage/
+tmp/
