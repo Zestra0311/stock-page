@@ -182,6 +182,7 @@ export async function runJob(db, id, request = {}) {
         const previous = previousDays(db, date);
         rows = enrichHeights(rows, rowsOn(db, previous[0] || ''), rowsOn(db, previous[1] || ''));
         const dedup = [...new Map(rows.map((r) => [r.code, r])).values()];
+        const sourceWarnings = [...warnings];
         if (!full)
           warnings.push(
             '历史股票池非全市场，北交所/ST/科创板及部分新股可能不完整；全市场统计留空。',
@@ -200,6 +201,7 @@ export async function runJob(db, id, request = {}) {
           poolAvailability: results.slice(0, 3).map((r) => r.status === 'fulfilled'),
           rawPath: 'data/raw/' + id + '/' + date,
         });
+        if (sourceWarnings.length) errors.push({ date, message: sourceWarnings.join('；') });
         completed++;
         progress(date + ' 已保存 ' + dedup.length + ' 条');
       } catch (e) {

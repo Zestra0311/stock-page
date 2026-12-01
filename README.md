@@ -4,7 +4,7 @@
 
 ## 启动
 
-需要 **Node.js 24 或更高版本**。没有第三方运行时依赖，也无需执行 npm install。
+需要 **Node.js 24.14 或更高版本**。没有第三方运行时依赖，也无需执行 npm install。
 
 Windows 双击 `start.cmd`，或在项目目录执行：
 
@@ -38,6 +38,14 @@ node scripts/update.mjs
 ```
 
 ## 数据来源与边界
+
+### 网络连接
+
+程序默认优先使用 IPv4 直连，避免部分行情域名的 IPv6 连接被关闭。支持 `HTTP_PROXY` / `HTTPS_PROXY` 环境变量；设置 `STOCK_USE_SYSTEM_PROXY=1` 后，可读取 Windows 当前用户已启用的静态系统代理（包括按协议分别配置的代理）。本机网站访问始终绕过代理，不修改系统网络设置。PAC 自动配置脚本不解析。
+
+使用代理时，代理软件需保持运行。切换网络配置后重启网站；连接失败会显示超时、拒绝连接、对端关闭等具体原因及是否使用代理。需要强制直连时，在启动前设置 `STOCK_NETWORK_DIRECT=1`。自动更新任务与手动更新使用相同的网络配置逻辑。
+
+代理支持采用 [Node.js 内置代理接口](https://nodejs.org/download/release/latest-v24.x/docs/api/http.html#httpsetglobalproxyfromenvproxyenv)，保持 HTTPS 证书校验。
 
 **页面使用真实来源数据，失败不替换成演示数据，缺失不当作零。**
 

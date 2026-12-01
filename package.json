@@ -1,11 +1,11 @@
 {
   "name": "stock-page",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "本机 A 股盘后复盘工作台",
   "engines": {
-    "node": ">=24.0.0"
+    "node": ">=24.14.0"
   },
   "scripts": {
     "start": "node src/server.mjs",

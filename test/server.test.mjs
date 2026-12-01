@@ -23,7 +23,7 @@ test('local HTTP API, source protection, settings and downloadable workbook', as
     let r = await fetch(base + '/api/bootstrap');
     assert.equal(r.status, 200);
     const b = await r.json();
-    assert.equal(b.version, '0.1.0');
+    assert.equal(b.version, '0.1.1');
     assert.deepEqual(b.dates, []);
     assert.equal(
       (

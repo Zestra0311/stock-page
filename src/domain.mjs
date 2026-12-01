@@ -1,4 +1,4 @@
-export const VERSION = '0.1.0';
+export const VERSION = '0.1.1';
 export const FORMULA_VERSION = '1.0.0';
 export const n = (v) =>
   v === null || v === undefined || v === '' || v === '-' || !Number.isFinite(Number(v))

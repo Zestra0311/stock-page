@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { DATA } from './db.mjs';
+import { initializeNetwork, networkError } from './network.mjs';
 import { n, market, exchange, compactDate, shanghai, classify } from './domain.mjs';
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36';
@@ -20,6 +21,7 @@ export async function parallel(items, fn, limit = 3) {
   return out;
 }
 export async function request(url, { encoding = 'utf-8', rawDir, label = 'response' } = {}) {
+  initializeNetwork();
   let error;
   for (let i = 0; i < 2; i++)
     try {
@@ -44,7 +46,7 @@ export async function request(url, { encoding = 'utf-8', rawDir, label = 'respon
       error = e;
       if (i === 0) await sleep(500);
     }
-  throw new Error(new URL(url).hostname + ': ' + error.message);
+  throw new Error(new URL(url).hostname + ': ' + networkError(error));
 }
 async function json(url, opt) {
   try {
